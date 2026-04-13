@@ -1,0 +1,39 @@
+﻿@model IEnumerable<text.Models.Product>
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between mb-3">
+        <h2 style="color:red">QUAN LY XE FERRARI</h2>
+        <a href="/Admin/Products/Create" class="btn btn-dark">Them xe moi</a>
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Ten xe</th>
+                <th>Gia ban</th>
+                <th>Kho</th>
+                <th>Thao tac</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null)
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.Price</td>
+                        <td>@item.Stock</td>
+                        <td>
+                            <a href="/Admin/Products/Edit/@item.Id">Sua</a> |
+                            <a href="/Admin/Products/Delete/@item.Id">Xoa</a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

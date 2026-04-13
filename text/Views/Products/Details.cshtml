@@ -1,0 +1,77 @@
+﻿@model text.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/ferrari.css" />
+</head>
+<body>
+    <div class="detail-container">
+        <a href="@Url.Action("Index", "Products")" class="back-link">
+            ← Quay Lại Bộ Sưu Tập
+        </a>
+
+        <div class="detail-grid">
+            <div class="detail-image">
+                <img src="@Model.ImageUrl" alt="@Model.Name">
+            </div>
+
+            <div class="detail-info">
+                <div class="detail-category">@Model.Category</div>
+                <h1 class="detail-title">@Model.Name</h1>
+                <p class="detail-description">@Model.Description</p>
+
+                <div class="detail-specs">
+                    <div class="spec-item">
+                        <span class="spec-label">Giá:</span>
+                        <span class="spec-value">$@Model.Price.ToString("N0")</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Tình Trạng:</span>
+                        <span class="spec-value stock-@(Model.Stock > 0 ? "available" : "out")">
+                            @(Model.Stock > 0 ? $"Còn {Model.Stock} xe" : "Hết hàng")
+                        </span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Danh Mục:</span>
+                        <span class="spec-value">@Model.Category</span>
+                    </div>
+                </div>
+
+                <div class="detail-actions">
+                    <button class="btn-primary">Đặt Hàng Ngay</button>
+                    <button class="btn-secondary">Tư Vấn</button>
+                </div>
+
+                <div class="detail-features">
+                    <h3>Đặc Điểm Nổi Bật</h3>
+                    <ul>
+                        <li>✓ Động cơ công nghệ cao nhất</li>
+                        <li>✓ Thiết kế khí động học tối ưu</li>
+                        <li>✓ Nội thất cao cấp thủ công</li>
+                        <li>✓ Công nghệ F1 chuyển giao</li>
+                        <li>✓ Bảo hành toàn cầu</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="@Url.Action("Edit", "Products", new { id = Model.Id })"
+       class="btn-details">
+        edit
+    </a>
+    <a href="@Url.Action("Delete", "Products", new { id = Model.Id })"
+       class="btn-details">
+        Delete
+    </a>
+    <script src="~/js/ferrari.js"></script>
+</body>
+</html>

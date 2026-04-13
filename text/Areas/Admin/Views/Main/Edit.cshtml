@@ -1,0 +1,75 @@
+﻿@model text.Models.Product
+
+@{
+    ViewBag.Title = "Chỉnh sửa xe";
+    Layout = "_AdminLayout";
+}
+<link rel="stylesheet" href="~/css/ferrari.css" asp-append-version="true" />
+
+<div class="detail-container">
+    <a href="@Url.Action("Index", "Products", new { area = "Admin" })" class="back-link">← Quay lại</a>
+
+    <div class="detail-grid">
+        <div>
+            <h2 class="detail-title">Chỉnh sửa thông tin xe</h2>
+
+            @using (Html.BeginForm("Edit", "Products", new { area = "Admin" }, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.Id)
+
+                <div class="detail-specs">
+                    <div class="spec-item">
+                        <span class="spec-label">Tên xe</span>
+                        <div>@Html.TextBoxFor(m => m.Name)</div>
+                    </div>
+
+                    <div class="spec-item">
+                        <span class="spec-label">Mô tả</span>
+                        <div>@Html.TextAreaFor(m => m.Description)</div>
+                    </div>
+
+                    <div class="spec-item">
+                        <span class="spec-label">Giá</span>
+                        <div>@Html.TextBoxFor(m => m.Price, new { type = "number" })</div>
+                    </div>
+
+                    <div class="spec-item">
+                        <span class="spec-label">Danh mục</span>
+                        <div>@Html.TextBoxFor(m => m.Category)</div>
+                    </div>
+
+                    <div class="spec-item">
+                        <span class="spec-label">Số lượng</span>
+                        <div>@Html.TextBoxFor(m => m.Stock, new { type = "number" })</div>
+                    </div>
+
+                    <div class="spec-item">
+                        <span class="spec-label">Link hình ảnh</span>
+                        <div>@Html.TextBoxFor(m => m.ImageUrl, new { @id = "ImageUrl" })</div>
+                    </div>
+                </div>
+
+                <div class="detail-actions">
+                    <button type="submit" class="btn-primary">Cập nhật</button>
+                    <a href="@Url.Action("Index", "Products", new { area = "Admin" })" class="btn-secondary">Hủy</a>
+                </div>
+            }
+        </div>
+
+        <div class="detail-image">
+            <img id="previewImage" src="@Model.ImageUrl" alt="Preview">
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function(){
+            $("#ImageUrl").on("input", function(){
+                var image = $(this).val();
+                if(image) $('#previewImage').attr("src", image);
+            });
+        });
+    </script>
+}

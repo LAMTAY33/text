@@ -1,0 +1,143 @@
+﻿@model text.Models.Service
+
+@{
+    ViewData["Title"] = Model.Name;
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/services.css" />
+</head>
+<body>
+    <div class="service-detail-container">
+        <a href="@Url.Action("Index", "Services")" class="back-link">
+            ← Quay Lại Danh Sách Dịch Vụ
+        </a>
+
+        <div class="detail-header">
+            <div class="detail-icon">@Model.Icon</div>
+            <h1>@Model.Name</h1>
+            <p class="detail-subtitle">@Model.Description</p>
+        </div>
+
+        <div class="detail-content">
+            <div class="detail-main">
+                <div class="detail-section">
+                    <h2>Mô Tả Chi Tiết</h2>
+                    <p>@Model.LongDescription</p>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Dịch Vụ Bao Gồm</h2>
+                    <ul class="features-list">
+                        @foreach (var feature in Model.Features)
+                        {
+                            <li>
+                                <span class="feature-check">✓</span>
+                                <span>@feature</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Quy Trình Thực Hiện</h2>
+                    <div class="process-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Tiếp Nhận & Kiểm Tra</h3>
+                                <p>Ghi nhận thông tin xe và kiểm tra sơ bộ tình trạng</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>Chuẩn Đoán Chi Tiết</h3>
+                                <p>Sử dụng thiết bị chuyên dụng để phân tích toàn diện</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>Thực Hiện Dịch Vụ</h3>
+                                <p>Kỹ thuật viên chứng nhận thực hiện theo tiêu chuẩn Ferrari</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h3>Kiểm Tra & Bàn Giao</h3>
+                                <p>Test drive và bàn giao xe kèm báo cáo chi tiết</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-sidebar">
+                <div class="price-card">
+                    <h3>Thông Tin Dịch Vụ</h3>
+                    <div class="price-info">
+                        <div class="info-row">
+                            <span>Giá dịch vụ:</span>
+                            <strong>$@Model.Price.ToString("N0")</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Thời gian:</span>
+                            <strong>@Model.Duration</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Bảo hành:</span>
+                            <strong>12 tháng</strong>
+                        </div>
+                    </div>
+                    <button class="btn-book-now">Đặt Lịch Ngay</button>
+                    <button class="btn-consult">Tư Vấn Miễn Phí</button>
+                </div>
+
+                <div class="contact-card">
+                    <h3>Liên Hệ Nhanh</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <div>
+                                <strong>Hotline</strong>
+                                <p>1900-FERRARI</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span>✉️</span>
+                            <div>
+                                <strong>Email</strong>
+                                <p>service@ferrari.vn</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span>📍</span>
+                            <div>
+                                <strong>Địa chỉ</strong>
+                                <p>123 Ferrari Street, HCMC</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guarantee-badge">
+                    <div class="badge-icon">🛡️</div>
+                    <h4>Cam Kết Chất Lượng</h4>
+                    <p>Bảo hành dịch vụ 12 tháng</p>
+                    <p>Hoàn tiền 100% nếu không hài lòng</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/ferrari-services.js"></script>
+</body>
+</html>

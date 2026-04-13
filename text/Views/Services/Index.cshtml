@@ -1,0 +1,138 @@
+﻿@model List<text.Models.Service>
+
+@{
+    ViewData["Title"] = "Dịch Vụ Ferrari";
+    Layout = "~/Views/Shared/_TrangchuLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/services.css"  />
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="services-hero">
+        <div class="hero-overlay">
+            <h1 class="hero-title">DỊCH VỤ FERRARI</h1>
+            <p class="hero-subtitle">Chăm Sóc Siêu Xe Đẳng Cấp Thế Giới</p>
+        </div>
+    </div>
+
+    <!-- Services Introduction -->
+    <div class="services-intro">
+        <div class="intro-content">
+            <h2>CAM KẾT CHẤT LƯỢNG</h2>
+            <p>Chúng tôi tự hào mang đến dịch vụ chăm sóc Ferrari đạt chuẩn quốc tế với đội ngũ kỹ thuật viên được đào tạo chính hãng tại Maranello, Italy. Mọi dịch vụ đều sử dụng phụ tùng và vật tư chính hãng Ferrari, đảm bảo hiệu suất và giá trị của siêu xe bạn.</p>
+        </div>
+
+        <div class="intro-stats">
+            <div class="stat-box">
+                <h3>15+</h3>
+                <p>Năm Kinh Nghiệm</p>
+            </div>
+            <div class="stat-box">
+                <h3>500+</h3>
+                <p>Khách Hàng Hài Lòng</p>
+            </div>
+            <div class="stat-box">
+                <h3>100%</h3>
+                <p>Phụ Tùng Chính Hãng</p>
+            </div>
+            <div class="stat-box">
+                <h3>24/7</h3>
+                <p>Hỗ Trợ Khẩn Cấp</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="services-container">
+        <div class="section-title">
+            <h2>CÁC DỊCH VỤ CỦA CHÚNG TÔI</h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <div class="services-grid">
+            @foreach (var service in Model)
+            {
+                <div class="service-card">
+                    <div class="service-icon">@service.Icon</div>
+                    <h3 class="service-name">@service.Name</h3>
+                    <p class="service-description">@service.Description</p>
+
+                    <div class="service-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Giá từ:</span>
+                            <span class="meta-value">$@service.Price.ToString("N0")</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Thời gian:</span>
+                            <span class="meta-value">@service.Duration</span>
+                        </div>
+                    </div>
+
+                    <div class="service-features">
+                        <h4>Bao gồm:</h4>
+                        <ul>
+                            @foreach (var feature in service.Features.Take(3))
+                            {
+                                <li>✓ @feature</li>
+                            }
+                        </ul>
+                    </div>
+
+                    <div class="service-actions">
+                        <a href="@Url.Action("Details", "Services", new { id = service.Id })" class="btn-details">
+                            Xem Chi Tiết
+                        </a>
+                        <button class="btn-book">Đặt Lịch</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Why Choose Us -->
+    <div class="why-choose-us">
+        <h2>TẠI SAO CHỌN CHÚNG TÔI?</h2>
+        <div class="reasons-grid">
+            <div class="reason-item">
+                <div class="reason-icon">🏆</div>
+                <h3>Đội Ngũ Chuyên Nghiệp</h3>
+                <p>Kỹ thuật viên được đào tạo chính hãng tại Ferrari Italy với chứng chỉ quốc tế</p>
+            </div>
+            <div class="reason-item">
+                <div class="reason-icon">🔧</div>
+                <h3>Thiết Bị Hiện Đại</h3>
+                <p>Trang bị đầy đủ công nghệ chuẩn đoán và sửa chữa Ferrari mới nhất</p>
+            </div>
+            <div class="reason-item">
+                <div class="reason-icon">📦</div>
+                <h3>Phụ Tùng Chính Hãng</h3>
+                <p>100% linh kiện và vật tư nhập khẩu trực tiếp từ Ferrari</p>
+            </div>
+            <div class="reason-item">
+                <div class="reason-icon">🛡️</div>
+                <h3>Bảo Hành Uy Tín</h3>
+                <p>Cam kết bảo hành dài hạn cho mọi dịch vụ và phụ tùng thay thế</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact CTA -->
+    <div class="contact-cta">
+        <h2>SẴN SÀNG TRẢI NGHIỆM DỊCH VỤ?</h2>
+        <p>Liên hệ ngay với chúng tôi để được tư vấn và đặt lịch hẹn</p>
+        <div class="cta-buttons">
+            <button class="btn-primary-cta">Gọi Ngay: 1900-FERRARI</button>
+            <button class="btn-secondary-cta">Đặt Lịch Online</button>
+        </div>
+    </div>
+
+    <script src="~/js/ferrari-services.js"></script>
+</body>
+</html>

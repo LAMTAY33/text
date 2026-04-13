@@ -1,0 +1,29 @@
+﻿@model text.Models.Product
+
+<div class="product-card">
+    <div class="product-image">
+        <img src="@Model.ImageUrl" alt="@Model.Name">
+        <div class="product-badge">@Model.Category</div>
+
+        @if (Model.Stock < 5)
+        {
+            <div class="stock-badge">Chỉ còn @Model.Stock</div>
+        }
+    </div>
+
+    <div class="product-info">
+        <h3 class="product-name">@Model.Name</h3>
+        <p class="product-description">@Model.Description</p>
+
+        <div class="product-footer">
+            <div class="product-price">
+                $@Model.Price.ToString("N0")
+            </div>
+
+            <a href="@Url.Action("Details", "Products", new { id = Model.Id })"
+               class="btn-details">
+                Xem Chi Tiết
+            </a>
+        </div>
+    </div>
+</div>

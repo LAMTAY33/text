@@ -1,0 +1,177 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_TrangchuLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Ferrari - Trang Chủ</title>
+  <link rel="stylesheet" href="~/css/Trang chủ.css" />
+</head>
+<body>
+    <div class="banner">
+
+        <video autoplay muted loop playsinline class="bg-video">
+            <source src="~/img/Video_Ferrari_Làm_Nền- Trim.mp4" type="video/mp4">
+        </video>
+
+        <h1>Welcome to Ferrari World</h1>
+
+    </div>     
+    <form method="get" action="/Home/Search" class="search-box">
+
+        <input type="text" name="keyword" placeholder="Tìm xe Ferrari..." />
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <div  class="content"> 
+        <h2>Giới thiệu Ferrari</h2>
+        <p> Ferrari là hãng siêu xe nổi tiếng đến từ Ý, được thành lập năm 1939. Ferrari đại diện cho tốc độ, thiết kế tinh tế và công nghệ đỉnh cao. </p>
+        <div class="cars">
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=488&img=A1.jpg">
+                    <img src="~/img/A1.jpg" />
+                    <h3>Ferrari 488 GTB</h3>
+                    <p>Động cơ V8 – 670 mã lực</p>
+                </a>
+            </div>
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=f8&img=A5.jpg">
+                    <img src="~/img/A5.jpg" />
+                    <h3>Ferrari F8 Tributo</h3>
+                    <p> Động Cơ: V8 turbo</p>
+                </a>
+            </div>
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=sf90&img=A3.jpg">
+                    <img src="~/img/A3.jpg" />
+                    <h3>Ferrari SF90</h3>
+                    <p>Động Cơ: Hybrid – 1000 mã lực</p>
+                </a>
+            </div>
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=sf90&img=A6.jpg">
+                    <img src="~/img/A6.jpg" />
+                    <h3>Ferrari LaFerrari</h3>
+                    <p> Động Cơ: Hybrid – 1000 mã lực</p>
+                </a>
+            </div>
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=sf90&img=A7.jpg">
+                    <img src="~/img/A7.jpg" />
+                    <h3>Ferrari 458 Italia</h3>
+                    <p>Động Cơ: V8 hút khí tự nhiên</p>
+                </a>
+            </div>
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=sf90&img=A9.jpg">
+                    <img src="~/img/A9.jpg" />
+                    <h3> Ferrari GTC4Lusso</h3>
+                    <p>Động Cơ: V12 Shooting Brake</p>
+                </a>
+            </div>
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=sf90&img=A8.jpg">
+                    <img src="~/img/A8.jpg" />
+                    <h3>Ferrari SF90 Stradale </h3>
+                    <p> Động Cơ: Hybrid – 1000 mã lực</p>
+                </a>
+            </div>
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=sf90&img=A12.jpg">
+                    <img src="~/img/A12.jpg" />
+                    <h3>Ferrari SF90 XX Stradale </h3>
+                    <p>Động Cơ Hybrid – 1000 mã lực</p>
+                </a>
+            </div>
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=sf90&img=a13.jpg">
+                    <img src="~/img/A13.jpg" />
+                    <h3> Ferrari F12 berlinetta</h3>
+                    <p>Động Cơ: V12 grand tourer</p>
+                </a>
+            </div>
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=sf90&img=a14.jpg">
+                    <img src="~/img/A14.jpg" />
+                    <h3> Ferrari 812 Superfast </h3>
+                    <p>Động Cơ: V12 - mạnh mẽ </p>
+                </a>
+            </div>
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=sf90&img=a15.jpg">
+                    <img src="~/img/A15.jpg" />
+                    <h3> Ferrari Portofino </h3>
+                    <p>Động Cơ: GT V8  </p>
+                </a>
+            </div>
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=sf90&img=a16.jpg">
+                    <img src="~/img/A16.jpg" />
+                    <h3> Ferrari Roma </h3>
+                    <p>Động Cơ: V8 GT phong cách cổ điển. </p>
+                </a>
+            </div>
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=sf90&img=a17.jpg">
+                    <img src="~/img/A17.jpg" />
+                    <h3> Ferrari SF90 Spider </h3>
+                    <p>Động Cơ:hybrid - V8</p>
+                </a>
+            </div>
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=sf90&img=a18.jpg">
+                    <img src="~/img/A18.jpg" />
+                    <h3> Ferrari F2004 </h3>
+                    <p>Động Cơ: Tipo 053 V10</p>
+                </a>
+            </div>
+
+            <div class="car-card">
+                <a href="/Home/CarDetail?name=sf90&img=a19.jpg">
+                    <img src="~/img/A19.jpg" />
+                    <h3> Ferrari FS23 </h3>
+                    <p>Động Cơ:	V6 90° - dung tích 1600 cc</p>
+                </a>
+            </div>
+        </div>
+            <section class="gallery">
+
+                <h2>Gallery Ferrari</h2>
+
+                <div class="gallery-grid">
+
+                    <img src="~/img/a1.jpg">
+                    <img src="~/img/a2.jpg">
+                    <img src="~/img/a3.jpg">
+                    <img src="~/img/a5.jpg">
+                    <img src="~/img/a6.jpg">
+
+                </div>
+       
+            </section>
+                    
+            <footer> <p>© 2026 Ferrari | Design By Ferrari</p> </footer>
+                  
+       
+</body>
+
+</html>

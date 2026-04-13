@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Ferrari</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/Trang chủ.css" asp-append-version="true" />
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-danger" href="/">FERRARI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarFerrari">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarFerrari">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="/">Trang chủ</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Mẫu xe Ferrari</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/Home/Road">Ferrari Road</a></li>
+                            <li><a class="dropdown-item" href="/Home/F1">Ferrari F1</a></li>
+                            <li><a class="dropdown-item" href="/Home/Hybrid">Ferrari Hybrid</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/Products/Index">Sản Phẩm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Services/Index">Dịch Vụ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Home/contact">Liên hệ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Home/Login">Đăng nhập</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <button class="chat-bubble-btn" id="chatBubbleBtn" onclick="toggleChat()">
+        <span class="chat-notif">1</span>
+        <svg class="bubble-icon bubble-icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <svg class="bubble-icon bubble-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+    </button>
+
+    <div class="chatbox" id="chatbox">
+        <div class="cb-header">
+            <div class="cb-avatar">🐎</div>
+            <div class="cb-info">
+                <h3 class="cb-name">FERRARI AI</h3>
+                <div class="cb-status">Trực tuyến — Sẵn sàng tư vấn</div>
+            </div>
+            <div class="cb-powered">
+                <span class="gemini-badge">Gemini</span>
+            </div>
+        </div>
+
+        <div class="cb-body" id="cb-body">
+            <div class="cb-msg-row">
+                <div class="cb-msg-av ai">🐎</div>
+                <div class="cb-content-wrapper">
+                    <div class="cb-bubble ai">
+                        Xin chào! Tôi là <strong>Ferrari AI Assistant</strong> 🏎️<br>
+                        Tôi có thể tư vấn về xe, giá cả, thông số kỹ thuật, hoặc đặt lịch lái thử cho bạn.
+                    </div>
+                    <div class="quick-chips">
+                        <button class="quick-chip" onclick="sendQuick('Xe hiện có')">🚗 XE HIỆN CÓ</button>
+                        <button class="quick-chip" onclick="sendQuick('So sánh xe')">⚖️ SO SÁNH XE</button>
+                        <button class="quick-chip" onclick="sendQuick('Lái thử')">📅 LÁI THỬ</button>
+                        <button class="quick-chip" onclick="sendQuick('Ngân sách')">💰 TƯ VẤN NGÂN SÁCH</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cb-footer">
+            <textarea id="cb-input" placeholder="Hỏi về Ferrari..." rows="1"></textarea>
+            <button id="cb-send">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+            </button>
+        </div>
+        <div class="cb-note">Powered by Google Gemini · Ferrari Vietnam</div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/home.js">
+    </script>
+</body>
+</html>

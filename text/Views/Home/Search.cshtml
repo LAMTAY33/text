@@ -1,0 +1,21 @@
+﻿@model List<dynamic>
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_TrangchuLayout.cshtml";
+}
+<h2>Kết quả tìm kiếm: "@ViewBag.Keyword"</h2>
+
+<div class="cars">
+
+    @foreach (var car in Model)
+    {
+        <div class="car-card">
+
+            <img src="~/img/@car.Img" />
+
+            <h3>@car.Name</h3>
+
+        </div>
+    }
+
+</div>

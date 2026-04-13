@@ -1,0 +1,111 @@
+﻿@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/css/chung.css" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/ferrari-chat.css" />
+</head>
+<body>
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="~/intro/intro.mp4" type="video/mp4">
+    </video>
+    <div class="bg-overlay"></div>
+    <div class="auth-wrapper">
+        <div class="auth-box animate-in">
+            <div class="auth-content">
+                @RenderBody()
+            </div>
+            <div class="auth-footer">
+                @if (action == "Login")
+                {
+                    <a asp-controller="Home"
+                       asp-action="Register"
+                       class="auth-switch">
+                        Chưa có tài khoản? Đăng ký
+                    </a>
+                    <a asp-controller="Home" asp-action="Index" class="auth-switch">
+                        Quay về Trang Chủ
+                    </a>
+                }
+                @if (action == "Register")
+                {
+                    <a asp-controller="Home"
+                       asp-action="Login"
+                       class="auth-switch">
+                        Đã có tài khoản? Đăng nhập
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <button class="chat-bubble-btn" id="chatBubbleBtn" onclick="toggleChat()" title="Chat với Ferrari AI">
+        <span class="chat-notif">1</span>
+        <svg class="bubble-icon bubble-icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <svg class="bubble-icon bubble-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+    </button>
+
+    <div class="chatbox" id="chatbox">
+        <div class="cb-header">
+            <div class="cb-avatar">🐎</div>
+            <div class="cb-info">
+                <div class="cb-name">Ferrari AI</div>
+                <div class="cb-status">Trực tuyến — Sẵn sàng tư vấn</div>
+            </div>
+            <div class="cb-powered">
+                <span class="gemini-badge">Gemini</span>
+            </div>
+        </div>
+
+        <div class="cb-body" id="cb-body">
+            <div class="cb-msg-row">
+                <div class="cb-msg-av ai">🐎</div>
+                <div>
+                    <div class="cb-bubble ai">
+                        Xin chào! Tôi là <strong>Ferrari AI Assistant</strong> 🏎️<br>
+                        Tôi có thể tư vấn về xe, giá cả, thông số kỹ thuật, hoặc đặt lịch lái thử cho bạn.
+                    </div>
+                    <div class="quick-chips">
+                        <button class="quick-chip" onclick="sendQuick('Các dòng xe Ferrari nào đang có sẵn?')">🚗 Xe hiện có</button>
+                        <button class="quick-chip" onclick="sendQuick('So sánh SF90 và 812 Superfast')">⚖️ So sánh xe</button>
+                        <button class="quick-chip" onclick="sendQuick('Tôi muốn đặt lịch lái thử Ferrari')">📅 Lái thử</button>
+                        <button class="quick-chip" onclick="sendQuick('Ferrari nào phù hợp ngân sách 300,000 USD?')">💰 Tư vấn ngân sách</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cb-footer">
+            <textarea id="cb-input" placeholder="Hỏi về Ferrari..." rows="1"></textarea>
+            <button id="cb-send" onclick="sendMessage()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+            </button>
+        </div>
+        <div class="cb-note">Powered by Google Gemini · Ferrari Vietnam</div>
+    </div>
+
+    <script src="~/js/intro.js"></script>
+    <partial name="_UserControl" />
+
+    <script src="~/js/ferrari-chat.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

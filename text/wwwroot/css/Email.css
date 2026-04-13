@@ -1,0 +1,52 @@
+﻿.login-wrapper {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #1a1a1a; /* Nền tối phong cách Ferrari */
+    border: 2px solid #ff3333; /* Viền đỏ */
+    border-radius: 10px;
+    color: white;
+}
+
+.input-email-custom {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background-color: #ffffff; /* Nền trắng */
+    color: #333333 !important; /* CHỮ MÀU ĐEN - Đảm bảo nhìn rõ */
+    border: 1px solid #555;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.btn-change {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff3333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.back-link {
+    color: #ff3333;
+    text-decoration: none;
+    font-size: 14px;
+}
+.bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: -1;
+}

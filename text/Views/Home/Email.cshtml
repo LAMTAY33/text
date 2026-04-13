@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Quên mật khẩu";
+    Layout = null;
+}
+<link rel="stylesheet" href="~/css/Email.css" />
+<video autoplay muted loop playsinline class="bg-video">
+    <source src="~/intro/email.mp4" type="video/mp4">
+</video>
+<div class="login-wrapper">
+    <form asp-controller="Home" asp-action="ForgotPassword" method="post">
+
+        <h3 style="color: #ff3333; text-align: center; text-transform: uppercase; margin-bottom: 20px;">
+            Quên Mật Khẩu
+        </h3>
+
+        <p style="color: #ccc; text-align: center; margin-bottom: 20px; font-size: 14px;">
+            Vui lòng nhập địa chỉ email tài khoản của bạn. Chúng tôi sẽ gửi một liên kết để đặt lại mật khẩu.
+        </p>
+
+        @if (ViewBag.Message != null)
+        {
+            <div style="color: #4CAF50; background-color: rgba(76, 175, 80, 0.1); padding: 10px; border: 1px solid #4CAF50; border-radius: 5px; text-align: center; margin-bottom: 15px;">
+                @ViewBag.Message
+            </div>
+        }
+
+        @if (ViewBag.Error != null)
+        {
+            <div style="color: #ff3333; background-color: rgba(255, 51, 51, 0.1); padding: 10px; border: 1px solid #ff3333; border-radius: 5px; text-align: center; margin-bottom: 15px;">
+                @ViewBag.Error
+            </div>
+        }
+        <div style="margin-bottom: 20px;">
+            <input type="email" id="email" name="email" placeholder="Nhập email tài khoản" required
+                   style="width: 100%; padding: 12px; background-color: rgba(255, 255, 255, 0.1); border: 1px solid #555; color: white; border-radius: 5px; outline: none;" />
+        </div>
+
+        <button type="submit" class="btn-change" style="width: 100%; padding: 12px; font-weight: bold;">
+            Gửi liên kết xác nhận
+        </button>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a asp-controller="Home" asp-action="Login" class="back-link">Quay lại Login</a>
+        </div>
+
+    </form>
+</div>

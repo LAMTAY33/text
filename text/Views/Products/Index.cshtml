@@ -1,0 +1,91 @@
+﻿@model List<text.Models.Product>
+
+@{
+    ViewData["Title"] = "Ferrari Collection";
+    Layout = "~/Views/Shared/_TrangchuLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/ferrari.css" />
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-overlay">
+            <h1 class="hero-title">FERRARI COLLECTION</h1>
+            <p class="hero-subtitle">Khám Phá Dòng Xe Siêu Sang Đỉnh Cao</p>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-container">
+        <div class="section-header">
+            <h2>BỘ SƯU TẬP FERRARI</h2>
+            <p>Trải nghiệm sức mạnh và đẳng cấp của những siêu xe huyền thoại</p>
+        </div>
+        <form method="get" asp-action="Index" class="filter-bar">
+
+            <input type="text"
+                   name="keyword"
+                   placeholder="Tìm xe Ferrari..."
+                   value="@Context.Request.Query["keyword"]" />
+
+            <select name="category">
+                <option value="">-- Tất cả loại --</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="V8">V8</option>
+                <option value="V12">V12</option>
+                <option value="GT">GT</option>
+                <option value="Convertible">Convertible</option>
+            </select>
+
+            <select name="priceRange">
+                <option value="">-- Giá --</option>
+                <option value="1">Dưới 250,000</option>
+                <option value="2">250,000 - 350,000</option>
+                <option value="3">Trên 350,000</option>
+            </select>
+
+            <button type="submit">🔍 Tìm kiếm</button>
+        </form>
+        <div class="products-grid">
+            @foreach (var item in Model)
+            {
+                @await Html.PartialAsync("_ProductCard", item)
+            }
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="stat-item">
+            <h3>75+</h3>
+            <p>Năm Di Sản</p>
+        </div>
+        <div class="stat-item">
+            <h3>1000+</h3>
+            <p>Mã Lực</p>
+        </div>
+        <div class="stat-item">
+            <h3>350+</h3>
+            <p>Km/h Tốc Độ</p>
+        </div>
+        <div class="stat-item">
+            <h3>16</h3>
+            <p>Chức Vô Địch F1</p>
+        </div>
+    </div>
+    <a href="@Url.Action("Create")"
+       class="btn-details">
+        thêm sản phẩm
+    </a>
+    <script src="~/js/ferrari.js"></script>
+    <script src="~/js/product-filter.js"></script>
+
+</body>
+</html>
